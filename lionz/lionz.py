@@ -264,7 +264,7 @@ def execute_cli(
 
     for skipped_subject in skipped_subjects:
         subject_name = os.path.basename(skipped_subject)
-        message = f"No PT files for {subject_name}, skipping"
+        message = f"No {prefix} files for {subject_name}, skipping"
         output_manager.warn(message)
         output_manager.log_update(f"   X {message}")
 
@@ -670,7 +670,7 @@ def lion_subject(subject: str, subject_index: int, number_of_subjects: int, mode
     output_manager.log_update(' ')
 
     modality_files = []
-    for prefix in ('PT_', 'PT-'):
+    for prefix in ('SPECT_', 'SPECT-'):
         modality_files = file_utilities.get_files(subject, prefix, ('.nii', '.nii.gz'))
         if modality_files:
             break
