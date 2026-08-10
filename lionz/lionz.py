@@ -253,7 +253,7 @@ def execute_cli(
     skipped_subjects: list[str] = []
     for subject_path in lion_compliant_subjects:
         has_expected = False
-        for prefix in ('PT_', 'PT-'):
+        for prefix in ('SPECT_', 'SPECT-'):
             if file_utilities.get_files(subject_path, prefix, ('.nii', '.nii.gz')):
                 has_expected = True
                 break
